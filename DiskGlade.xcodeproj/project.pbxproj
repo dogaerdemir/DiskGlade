@@ -1,0 +1,264 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		7A1F00000000000000000010 = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
+		7A1F00000000000000000011 = {isa = PBXBuildFile; fileRef = 7A1F00000000000000000010; };
+
+		7A1F00000000000000000001 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DiskGlade.app; sourceTree = BUILT_PRODUCTS_DIR; };
+
+		7A1F00000000000000000002 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DiskGlade;
+			sourceTree = "<group>";
+		};
+
+		7A1F00000000000000000003 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		7A1F00000000000000000004 = {
+			isa = PBXGroup;
+			children = (
+				7A1F00000000000000000010,
+				7A1F00000000000000000002,
+				7A1F00000000000000000005,
+			);
+			sourceTree = "<group>";
+		};
+		7A1F00000000000000000005 = {
+			isa = PBXGroup;
+			children = (
+				7A1F00000000000000000001,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+
+		7A1F00000000000000000006 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7A1F0000000000000000000A;
+			buildPhases = (
+				7A1F00000000000000000007,
+				7A1F00000000000000000003,
+				7A1F00000000000000000008,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				7A1F00000000000000000002,
+			);
+			name = DiskGlade;
+			packageProductDependencies = (
+			);
+			productName = DiskGlade;
+			productReference = 7A1F00000000000000000001;
+			productType = "com.apple.product-type.application";
+		};
+
+		7A1F00000000000000000009 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2710;
+				LastUpgradeCheck = 2710;
+				TargetAttributes = {
+					7A1F00000000000000000006 = {
+						CreatedOnToolsVersion = 27.1;
+					};
+				};
+			};
+			buildConfigurationList = 7A1F0000000000000000000B;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				tr,
+				Base,
+			);
+			mainGroup = 7A1F00000000000000000004;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 7A1F00000000000000000005;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7A1F00000000000000000006,
+			);
+		};
+
+		7A1F00000000000000000008 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7A1F00000000000000000011,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		7A1F00000000000000000007 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		7A1F0000000000000000000C = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		7A1F0000000000000000000D = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+
+		7A1F0000000000000000000E = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = DiskGlade.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = DiskGlade;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSAppleEventsUsageDescription = "DiskGlade uses Finder to move selected files to the Trash when permission is required.";
+				INFOPLIST_KEY_NSDesktopFolderUsageDescription = "DiskGlade needs access to measure files on your Desktop.";
+				INFOPLIST_KEY_NSDocumentsFolderUsageDescription = "DiskGlade needs access to measure files in Documents.";
+				INFOPLIST_KEY_NSDownloadsFolderUsageDescription = "DiskGlade needs access to measure files in Downloads.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Doğa Erdemir";
+				INFOPLIST_KEY_NSNetworkVolumesUsageDescription = "DiskGlade needs access to analyze the network volume you selected.";
+				INFOPLIST_KEY_NSRemovableVolumesUsageDescription = "DiskGlade needs access to analyze the external volume you selected.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dogaerdemir.DiskGlade;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		7A1F0000000000000000000F = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = DiskGlade.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = DiskGlade;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSAppleEventsUsageDescription = "DiskGlade uses Finder to move selected files to the Trash when permission is required.";
+				INFOPLIST_KEY_NSDesktopFolderUsageDescription = "DiskGlade needs access to measure files on your Desktop.";
+				INFOPLIST_KEY_NSDocumentsFolderUsageDescription = "DiskGlade needs access to measure files in Documents.";
+				INFOPLIST_KEY_NSDownloadsFolderUsageDescription = "DiskGlade needs access to measure files in Downloads.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Doğa Erdemir";
+				INFOPLIST_KEY_NSNetworkVolumesUsageDescription = "DiskGlade needs access to analyze the network volume you selected.";
+				INFOPLIST_KEY_NSRemovableVolumesUsageDescription = "DiskGlade needs access to analyze the external volume you selected.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.dogaerdemir.DiskGlade;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+
+		7A1F0000000000000000000A = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A1F0000000000000000000E,
+				7A1F0000000000000000000F,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7A1F0000000000000000000B = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A1F0000000000000000000C,
+				7A1F0000000000000000000D,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = 7A1F00000000000000000009;
+}

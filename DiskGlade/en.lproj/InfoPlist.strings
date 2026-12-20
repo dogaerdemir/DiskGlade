@@ -1,0 +1,6 @@
+"NSAppleEventsUsageDescription" = "DiskGlade uses Finder to move selected files to the Trash when permission is required.";
+"NSDesktopFolderUsageDescription" = "DiskGlade needs access to measure files on your Desktop.";
+"NSDocumentsFolderUsageDescription" = "DiskGlade needs access to measure files in Documents.";
+"NSDownloadsFolderUsageDescription" = "DiskGlade needs access to measure files in Downloads.";
+"NSNetworkVolumesUsageDescription" = "DiskGlade needs access to analyze the network volume you selected.";
+"NSRemovableVolumesUsageDescription" = "DiskGlade needs access to analyze the external volume you selected.";

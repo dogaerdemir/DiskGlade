@@ -1,0 +1,6 @@
+"NSAppleEventsUsageDescription" = "DiskGlade, uygulamaları kaldırırken yöneticiye ait dosyaları Çöp Sepeti'ne taşımak için Finder'ı kullanır.";
+"NSDesktopFolderUsageDescription" = "DiskGlade, Masaüstü klasörünün boyutunu ve içeriğini analiz etmek için erişim istiyor.";
+"NSDocumentsFolderUsageDescription" = "DiskGlade, Belgeler klasörünün boyutunu ve içeriğini analiz etmek için erişim istiyor.";
+"NSDownloadsFolderUsageDescription" = "DiskGlade, İndirilenler klasörünün boyutunu ve içeriğini analiz etmek için erişim istiyor.";
+"NSNetworkVolumesUsageDescription" = "DiskGlade, seçtiğiniz ağ birimini analiz etmek için erişim istiyor.";
+"NSRemovableVolumesUsageDescription" = "DiskGlade, seçtiğiniz harici diski analiz etmek için erişim istiyor.";
