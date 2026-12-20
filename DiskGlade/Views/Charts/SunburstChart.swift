@@ -66,7 +66,7 @@ struct SunburstChart: View {
                         let path = geometry.path(for: segment)
                         let isActive = hovered.map { segment.node === $0 || segment.node.isDescendant(of: $0) } ?? true
                         context.fill(path, with: .color(segment.color.opacity(isActive ? 1 : 0.38)))
-                        context.stroke(path, with: .color(Color(hex: 0x0E0F1F, opacity: 0.85)), lineWidth: 1.2)
+                        context.stroke(path, with: .color(Theme.background.opacity(0.88)), lineWidth: 1.2)
                     }
                     let hole = Path(ellipseIn: CGRect(
                         x: geometry.center.x - geometry.inner + 4,

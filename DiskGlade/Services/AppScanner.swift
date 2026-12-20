@@ -5,8 +5,8 @@
 //  Created by Doğa Erdemir on 19.10.2026.
 //
 
-import Foundation
 import CoreServices
+import Foundation
 
 struct AppInfo: Identifiable, Hashable, Sendable {
     let path: String

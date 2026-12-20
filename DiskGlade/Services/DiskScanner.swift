@@ -5,8 +5,8 @@
 //  Created by Doğa Erdemir on 19.10.2026.
 //
 
-import Foundation
 import Darwin
+import Foundation
 
 enum DiskScanner {
     static func scan(rootPath: String, counter: ScanCounter) async -> ScanResult? {

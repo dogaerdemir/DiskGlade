@@ -7,6 +7,11 @@
 
 import Foundation
 
+struct LargeFileFilter {
+    let threshold: SizeThreshold
+    let category: FileCategory?
+}
+
 enum SizeThreshold: Int, CaseIterable, Identifiable {
     case mb1 = 1_000_000
     case mb10 = 10_000_000

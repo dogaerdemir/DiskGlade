@@ -5,8 +5,8 @@
 //  Created by Doğa Erdemir on 19.10.2026.
 //
 
-import SwiftUI
 import Charts
+import SwiftUI
 
 struct CategoriesView: View {
     @Environment(AppStore.self) private var store
@@ -15,49 +15,61 @@ struct CategoriesView: View {
 
     var body: some View {
         if let result = store.result {
-            let _ = store.revision
             let stats = result.categories
             let total = max(result.categorizedTotal, 1)
             let selected = stats.first(where: { $0.category == store.selectedCategory })?.category ?? stats.first?.category
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    ScreenHeader(
-                        title: String(localized: "Categories"),
-                        subtitle: String(localized: "\(Fmt.path(result.rootPath)) · \(Fmt.bytes(result.categorizedTotal)) by file type"),
-                        symbol: SidebarItem.categories.symbol,
-                        tint: SidebarItem.categories.tint
-                    )
-                    HStack(alignment: .top, spacing: 18) {
-                        donut(stats: stats, total: total, selected: selected)
-                            .frame(width: 340)
-                        legend(stats: stats, total: total, selected: selected)
-                    }
-                    .fixedSize(horizontal: false, vertical: true)
-                    if let selected {
-                        CategoryFilesCard(category: selected, result: result)
-                    }
-                }
-                .padding(28)
-                .frame(maxWidth: 1200)
-                .frame(maxWidth: .infinity)
-            }
-            .onChange(of: angleSelection) { _, value in
-                guard let value else { return }
-                var cumulative = 0.0
-                for stat in stats {
-                    cumulative += Double(stat.size)
-                    if value <= cumulative {
-                        withAnimation(.snappy) { store.selectedCategory = stat.category }
-                        break
-                    }
-                }
+            if stats.isEmpty {
+                EmptyStateView(
+                    symbol: "folder",
+                    tint: SidebarItem.categories.tint,
+                    title: String(localized: "Categories"),
+                    message: String(localized: "No content to display.")
+                )
+            } else {
+                categoryOverview(result: result, stats: stats, total: total, selected: selected)
             }
         } else {
             ScanRequiredView(item: .categories)
         }
     }
 
-    private func donut(stats: [CategoryStat], total: Int64, selected: FileCategory?) -> some View {
+    private func categoryOverview(result: ScanResult, stats: [CategoryStat], total: Int64, selected: FileCategory?) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                ScreenHeader(
+                    title: String(localized: "Categories"),
+                    subtitle: String(localized: "\(Fmt.path(result.rootPath)) · \(Fmt.bytes(result.categorizedTotal)) by file type"),
+                    symbol: SidebarItem.categories.symbol,
+                    tint: SidebarItem.categories.tint
+                )
+                HStack(alignment: .top, spacing: 18) {
+                    donut(stats: stats, selected: selected)
+                        .frame(width: 340)
+                    legend(stats: stats, total: total, selected: selected)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                if let selected {
+                    CategoryFilesCard(category: selected, result: result)
+                }
+            }
+            .padding(28)
+            .frame(maxWidth: 1200)
+            .frame(maxWidth: .infinity)
+        }
+        .onChange(of: angleSelection) { _, value in
+            guard let value else { return }
+            var cumulative = 0.0
+            for stat in stats {
+                cumulative += Double(stat.size)
+                if value <= cumulative {
+                    withAnimation(.snappy) { store.selectedCategory = stat.category }
+                    break
+                }
+            }
+        }
+    }
+
+    private func donut(stats: [CategoryStat], selected: FileCategory?) -> some View {
         let focused = hoveredCategory ?? selected
         let focusedStat = stats.first { $0.category == focused }
         return VStack(spacing: 12) {

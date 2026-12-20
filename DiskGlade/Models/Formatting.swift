@@ -19,10 +19,6 @@ enum Fmt {
         value.formatted(.number.locale(locale))
     }
 
-    static func compactCount(_ value: Int) -> String {
-        value.formatted(.number.notation(.compactName).locale(locale))
-    }
-
     static func percent(_ fraction: Double) -> String {
         let clamped = max(0, min(fraction, 1))
         if clamped > 0, clamped < 0.01 { return "<" + 0.01.formatted(.percent.locale(locale)) }

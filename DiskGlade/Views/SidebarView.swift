@@ -105,7 +105,7 @@ private struct SidebarFooter: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .buttonStyle(.plain)
-                .foregroundStyle(Theme.orange)
+                .foregroundStyle(Color.accentColor)
                 .padding(.top, 2)
                 .help(String(localized: "Manage access to protected folders in System Settings"))
             }

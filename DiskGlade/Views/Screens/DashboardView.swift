@@ -21,7 +21,6 @@ struct DashboardView: View {
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 if let result = store.result {
-                    let _ = store.revision
                     InsightGrid(result: result)
                     TopFoldersCard(result: result)
                 }
@@ -54,7 +53,7 @@ private struct DashboardHeader: View {
                     Text(String(localized: "Last scan"))
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    Text(Fmt.relative(result.date))
+                    Text(result.date.formatted(.dateTime.hour().minute().second().locale(Fmt.locale)))
                         .font(.callout.weight(.semibold))
                 }
             }
@@ -76,7 +75,7 @@ private struct ScanHeroCard: View {
                     Text(String(localized: "Scanning…"))
                         .font(.title3.weight(.bold))
                     HStack(spacing: 22) {
-                        StatBlock(value: Fmt.compactCount(store.progressFiles), label: String(localized: "files"))
+                        StatBlock(value: Fmt.count(store.progressFiles), label: String(localized: "files"))
                         StatBlock(value: Fmt.bytes(store.progressBytes), label: String(localized: "data"))
                         if let started = store.scanStartedAt {
                             TimelineView(.periodic(from: started, by: 1)) { context in
@@ -93,7 +92,7 @@ private struct ScanHeroCard: View {
                     Text(String(localized: "Scan complete"))
                         .font(.title3.weight(.bold))
                     HStack(spacing: 22) {
-                        StatBlock(value: Fmt.compactCount(result.fileCount), label: String(localized: "files"))
+                        StatBlock(value: Fmt.count(result.fileCount), label: String(localized: "files"))
                         StatBlock(value: Fmt.bytes(result.totalSize), label: String(localized: "data"))
                         StatBlock(value: Fmt.duration(result.duration), label: String(localized: "time"))
                     }
@@ -211,7 +210,6 @@ private struct DiskOverviewCard: View {
                 Spacer(minLength: 0)
             }
             if let result = store.result {
-                let _ = store.revision
                 Divider().overlay(.white.opacity(0.06))
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {

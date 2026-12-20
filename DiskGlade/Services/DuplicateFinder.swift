@@ -5,9 +5,9 @@
 //  Created by Doğa Erdemir on 19.10.2026.
 //
 
-import Foundation
 import CryptoKit
 import Darwin
+import Foundation
 
 struct DuplicateGroup: Identifiable, Sendable {
     let id: String

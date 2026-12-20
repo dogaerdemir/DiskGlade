@@ -5,8 +5,8 @@
 //  Created by Doğa Erdemir on 19.10.2026.
 //
 
-import SwiftUI
 import Combine
+import SwiftUI
 
 struct FullDiskAccessGuide: View {
     static let windowID = "full-disk-access"

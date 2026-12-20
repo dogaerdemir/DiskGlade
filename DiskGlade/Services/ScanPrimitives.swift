@@ -5,8 +5,8 @@
 //  Created by Doğa Erdemir on 19.10.2026.
 //
 
-import Foundation
 import Darwin
+import Foundation
 
 struct InodeKey: Hashable, Sendable {
     let device: Int32

@@ -5,8 +5,8 @@
 //  Created by Doğa Erdemir
 //
 
-import Foundation
 import Darwin
+import Foundation
 
 final class TreeWalker {
     static let keepThreshold: Int64 = 1_000_000

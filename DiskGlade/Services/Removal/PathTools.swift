@@ -5,8 +5,8 @@
 //  Created by Doğa Erdemir on 20.10.2026.
 //
 
-import Foundation
 import Darwin
+import Foundation
 
 enum PathTools {
     static func hasSafeParents(_ path: String) -> Bool {

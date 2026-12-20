@@ -5,8 +5,8 @@
 //  Created by Doğa Erdemir on 19.10.2026.
 //
 
-import Foundation
 import AppKit
+import Foundation
 
 struct DiskInfo: Sendable {
     let name: String
@@ -67,25 +67,19 @@ struct SystemInfo: Sendable {
 }
 
 enum Permissions {
-    private static let protectedProbes = [
-        "Library/Safari",
-        "Library/Mail",
-        "Library/Messages",
-        "Library/Suggestions",
-        "Library/Metadata/CoreSpotlight",
-        "Library/Cookies",
-        ".Trash"
-    ]
+    private static let protectedProbes = ["Library/Mail", "Library/Messages", "Library/Safari"]
 
     static func hasFullDiskAccess() -> Bool {
         let fm = FileManager.default
         let home = NSHomeDirectory()
+        var readable = false
         for probe in protectedProbes {
             let path = home + "/" + probe
             guard fm.fileExists(atPath: path) else { continue }
-            if (try? fm.contentsOfDirectory(atPath: path)) != nil { return true }
+            guard (try? fm.contentsOfDirectory(atPath: path)) != nil else { return false }
+            readable = true
         }
-        return false
+        return readable
     }
 
     @MainActor

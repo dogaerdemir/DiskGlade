@@ -5,8 +5,8 @@
 //  Created by Doğa Erdemir on 19.10.2026.
 //
 
-import SwiftUI
 import AppKit
+import SwiftUI
 
 struct JunkSource: Sendable {
     let path: String

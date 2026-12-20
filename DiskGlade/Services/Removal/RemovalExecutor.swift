@@ -5,9 +5,9 @@
 //  Created by Doğa Erdemir on 20.10.2026.
 //
 
-import Foundation
 import AppKit
 import Darwin
+import Foundation
 
 enum RunningApps {
     static func matching(bundlePaths: [String], identifiers: [String]) -> [NSRunningApplication] {
@@ -112,7 +112,10 @@ enum RemovalExecutor {
                 targets.insert(identifier)
                 emit(.itemStarted(title: item.title, path: nil))
                 let result = XcodeSupport.simctl(developerDir, ["runtime", "delete", identifier], timeout: 300)
-                if !result.succeeded { errors[item.id] = XcodeSupport.summary(of: result.output) }
+                if !result.succeeded {
+                    errors[item.id] = XcodeSupport.summary(of: result.output)
+                    targets.remove(identifier)
+                }
             }
             let deadline = Date().addingTimeInterval(300)
             var remaining = targets.intersection(XcodeSupport.listRuntimes(developerDir: developerDir).map(\.id))

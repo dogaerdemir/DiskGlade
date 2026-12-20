@@ -142,10 +142,13 @@ struct TreemapChart: View {
                     let isHovered = hovered === tile.node
                     let isDimmed = hovered.map { !tile.node.isDescendant(of: $0) && !$0.isDescendant(of: tile.node) } ?? false
                     if tile.depth == 1 {
-                        context.fill(shape, with: .color(tile.color.opacity(isDimmed ? 0.22 : 0.42)))
+                        context.fill(shape, with: .color(tile.color.mix(with: .black, by: isDimmed ? 0.64 : 0.48)))
                     } else {
                         context.fill(shape, with: .linearGradient(
-                            Gradient(colors: [tile.color.opacity(isDimmed ? 0.45 : 1), tile.color.mix(with: .black, by: 0.18).opacity(isDimmed ? 0.45 : 1)]),
+                            Gradient(colors: [
+                                tile.color.mix(with: .black, by: isDimmed ? 0.56 : 0.30),
+                                tile.color.mix(with: .black, by: isDimmed ? 0.68 : 0.42)
+                            ]),
                             startPoint: CGPoint(x: rect.minX, y: rect.minY),
                             endPoint: CGPoint(x: rect.maxX, y: rect.maxY)
                         ))

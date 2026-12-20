@@ -5,8 +5,8 @@
 //  Created by Doğa Erdemir on 19.10.2026.
 //
 
-import SwiftUI
 import AppKit
+import SwiftUI
 
 enum LoadPhase: Equatable {
     case idle
@@ -24,8 +24,7 @@ struct AlertMessage: Identifiable {
 @Observable
 final class AppStore {
     var selection: SidebarItem? = .dashboard
-    var largeFileCategory: FileCategory?
-    var largeFileThreshold: SizeThreshold?
+    var largeFileFilter: LargeFileFilter?
     var isRemoving = false
     private var rescanAfterRemoval = false
     var scanRoot: String {
@@ -38,7 +37,6 @@ final class AppStore {
     private(set) var progressPath = ""
     private(set) var scanStartedAt: Date?
     private(set) var result: ScanResult?
-    private(set) var revision = 0
     var lensFocus: FileNode?
     var selectedCategory: FileCategory?
 
@@ -117,8 +115,7 @@ final class AppStore {
         result = nil
         lensFocus = nil
         selectedCategory = nil
-        largeFileCategory = nil
-        largeFileThreshold = nil
+        largeFileFilter = nil
         refreshDisk()
         progressFiles = 0
         progressBytes = 0
@@ -162,7 +159,6 @@ final class AppStore {
         if let scanned {
             result = scanned
             lensFocus = scanned.root
-            revision += 1
         }
         refreshDisk()
     }
@@ -201,8 +197,7 @@ final class AppStore {
     }
 
     func showLargeFiles(category: FileCategory? = nil, threshold: SizeThreshold) {
-        largeFileCategory = category
-        largeFileThreshold = threshold
+        largeFileFilter = LargeFileFilter(threshold: threshold, category: category)
         selection = .largeFiles
     }
 
@@ -229,7 +224,6 @@ final class AppStore {
         lensFocus = nil
         selectedCategory = nil
         duplicates.reset()
-        revision += 1
         junkGroups = []
         junkPhase = .idle
         apps = []

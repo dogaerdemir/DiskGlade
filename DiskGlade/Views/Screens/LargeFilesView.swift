@@ -13,7 +13,7 @@ private struct FilterKey: Equatable {
     var category: FileCategory?
     var hideLibrary: Bool
     var search: String
-    var revision: Int
+    var rootID: ObjectIdentifier
 }
 
 struct LargeFilesView: View {
@@ -29,7 +29,7 @@ struct LargeFilesView: View {
 
     var body: some View {
         if let result = store.result {
-            let filterKey = FilterKey(threshold: threshold, age: age, category: category, hideLibrary: hideLibrary, search: search, revision: store.revision)
+            let filterKey = FilterKey(threshold: threshold, age: age, category: category, hideLibrary: hideLibrary, search: search, rootID: result.root.id)
             VStack(alignment: .leading, spacing: 16) {
                 ScreenHeader(
                     title: String(localized: "Large & Old Files"),
@@ -44,10 +44,13 @@ struct LargeFilesView: View {
             }
             .padding(24)
             .onAppear {
-                category = store.largeFileCategory
-                threshold = store.largeFileThreshold ?? .mb100
-                store.largeFileCategory = nil
-                store.largeFileThreshold = nil
+                if let filter = store.largeFileFilter {
+                    category = filter.category
+                    threshold = filter.threshold
+                    store.largeFileFilter = nil
+                } else if let category, !result.categories.contains(where: { $0.category == category }) {
+                    self.category = nil
+                }
             }
             .task(id: filterKey) { refresh(result: result) }
             .onChange(of: sortOrder) { _, newOrder in
@@ -85,12 +88,12 @@ struct LargeFilesView: View {
                 Picker(String(localized: "Size"), selection: $threshold) {
                     ForEach(SizeThreshold.allCases) { Text($0.title).tag($0) }
                 }
-                .frame(width: 150)
+                .frame(width: 136)
 
                 Picker(String(localized: "Date"), selection: $age) {
                     ForEach(AgeFilter.allCases) { Text($0.title).tag($0) }
                 }
-                .frame(width: 170)
+                .frame(width: 160)
 
                 Toggle(String(localized: "Hide Library"), isOn: $hideLibrary)
                     .toggleStyle(.switch)
